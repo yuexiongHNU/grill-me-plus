@@ -6,7 +6,7 @@ cross-agent compatibility are welcome.
 ## Setup and validation
 
 1. Use Python 3.9 or newer.
-2. Edit the skill under `skills/grill-me`.
+2. Edit the skill under `skills/grill-me-plus`.
 3. Add or update a case in `evals/cases.json` for behavioral changes.
 4. Run:
 
@@ -19,7 +19,7 @@ cross-agent compatibility are welcome.
 5. If available, also run the Agent Skills validator:
 
    ```sh
-   python /path/to/skill-creator/scripts/quick_validate.py skills/grill-me
+   python /path/to/skill-creator/scripts/quick_validate.py skills/grill-me-plus
    ```
 
 Keep changes scoped. Do not add network calls, telemetry, hidden implementation

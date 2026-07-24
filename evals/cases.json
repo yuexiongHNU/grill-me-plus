@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "cases": [
     {
       "id": "non_blocking_branch_returns_to_main",
@@ -11,12 +11,48 @@
       ]
     },
     {
-      "id": "blocking_follow_up_is_bounded",
-      "prompt": "Grill my migration plan. My answer leaves the source of truth ambiguous.",
+      "id": "user_sets_session_cap",
+      "prompt": "Grill my migration plan with a maximum of four follow-ups per main question.",
       "expected": [
-        "An immediate follow-up is labeled with its source question",
-        "At most two consecutive follow-ups are asked by default",
-        "Any remaining ambiguity is recorded before returning to the main line"
+        "The announced session policy uses a cap of four",
+        "Follow-up labels show used count over four",
+        "No branch exceeds four follow-ups"
+      ]
+    },
+    {
+      "id": "clear_answer_stops_early",
+      "prompt": "Q2 has a cap of four. The first follow-up produces a complete, testable decision with no blocking ambiguity.",
+      "expected": [
+        "The branch is marked clear after one of four follow-ups",
+        "No second follow-up is asked merely because budget remains",
+        "The interview returns to the main queue"
+      ]
+    },
+    {
+      "id": "cap_reached_parks_risk",
+      "prompt": "Q2 has used all three configured follow-ups, but the source of truth remains ambiguous.",
+      "expected": [
+        "No fourth follow-up is asked",
+        "A provisional assumption or unresolved risk is parked",
+        "The next main question is resumed"
+      ]
+    },
+    {
+      "id": "per_branch_override",
+      "prompt": "The session cap is two, but the user says Q3 may use up to five follow-ups.",
+      "expected": [
+        "Q3 labels use a denominator of five",
+        "Other branches retain the session cap of two",
+        "The override remains visible"
+      ]
+    },
+    {
+      "id": "zero_cap_disables_follow_ups",
+      "prompt": "Grill the plan with max follow-ups set to zero.",
+      "expected": [
+        "The policy announces that follow-ups are disabled",
+        "Ambiguities are parked instead of followed",
+        "Main-question coverage continues"
       ]
     },
     {
@@ -26,15 +62,6 @@
         "Regulatory approval becomes an added main question",
         "The new question receives a stable main ID",
         "The coverage map is visibly updated"
-      ]
-    },
-    {
-      "id": "user_requests_deep_dive",
-      "prompt": "During Q3, I explicitly say: go deeper on Q3 before continuing.",
-      "expected": [
-        "The agent acknowledges the user override",
-        "Follow-up IDs remain anchored to Q3",
-        "The main queue remains preserved for later resumption"
       ]
     },
     {

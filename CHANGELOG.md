@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 - 2026-07-24
+
+- Rename the project and skill to Grill Me Plus.
+- Replace the fixed two-follow-up rule with user-configurable session and
+  per-branch caps.
+- Add an LLM clarity gate that stops follow-ups as soon as the decision is clear.
+- Show used-versus-configured follow-up budget in every branch label.
+- Rebuild the project landing page with a workflow diagram and worked example.
+
 ## 0.1.0 - 2026-07-24
 
 - Introduce stable main-question and follow-up IDs.

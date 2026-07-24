@@ -6,9 +6,11 @@ protocol changes, releases, and security responses.
 Changes are accepted through pull requests. Decisions prioritize:
 
 1. preserving visible breadth and bounded depth;
-2. keeping the skill small and host-agnostic;
-3. maintaining one-question-at-a-time interaction;
-4. avoiding hidden execution or data collection.
+2. treating follow-up limits as user-controlled ceilings rather than quotas;
+3. stopping a branch as soon as the decision is sufficiently clear;
+4. keeping the skill small and host-agnostic;
+5. maintaining one-question-at-a-time interaction;
+6. avoiding hidden execution or data collection.
 
 The maintainer may appoint additional maintainers after sustained, constructive
 contributions. If the project becomes inactive, stewardship may be transferred

@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_DIR = ROOT / "skills" / "grill-me"
+SKILL_DIR = ROOT / "skills" / "grill-me-plus"
 SKILL_PATH = SKILL_DIR / "SKILL.md"
 TEXT_SUFFIXES = {".json", ".md", ".py", ".txt", ".yaml", ".yml"}
 TEXT_NAMES = {".editorconfig", ".gitattributes", ".gitignore", "LICENSE", "NOTICE", "VERSION"}
@@ -48,7 +48,10 @@ def test_skill_frontmatter() -> None:
         if ":" in line
     }
     require(keys == {"name", "description"}, "frontmatter must contain only name and description")
-    require("name: grill-me" in match.group(1), "skill name must match its folder")
+    require(
+        re.search(r"^name: grill-me-plus$", match.group(1), re.MULTILINE) is not None,
+        "skill name must match its folder",
+    )
 
 
 def test_behavioral_contract_is_explicit() -> None:
@@ -59,30 +62,58 @@ def test_behavioral_contract_is_explicit() -> None:
         "[Main Q2/7",
         "[Follow-up Q2.F1",
         "[Added main Q8",
-        "two consecutive follow-ups",
-        "deeper than two follow-up levels",
+        "follow_up_cap",
+        "ceiling, never a quota",
+        "A branch may use any number from `0` to its configured cap",
+        "Stop asking follow-ups as soon as",
+        "per-branch overrides",
+        "1/4",
         "Every non-superseded main question has been asked",
         "Do not implement",
     ]
     for fragment in required_fragments:
         require(fragment in normalized, f"missing behavioral contract: {fragment}")
+    require(
+        "two consecutive follow-ups" not in normalized,
+        "legacy fixed follow-up limit must not remain",
+    )
 
 
 def test_agent_metadata() -> None:
     text = read_utf8(SKILL_DIR / "agents" / "openai.yaml")
-    require('display_name: "Grill Me"' in text, "missing display name")
-    require("$grill-me" in text, "default prompt must explicitly mention $grill-me")
+    require('display_name: "Grill Me Plus"' in text, "missing display name")
+    require(
+        "$grill-me-plus" in text,
+        "default prompt must explicitly mention $grill-me-plus",
+    )
 
 
 def test_eval_cases() -> None:
     data = json.loads(read_utf8(ROOT / "evals" / "cases.json"))
-    require(data["schema_version"] == 1, "unexpected eval schema")
-    require(len(data["cases"]) >= 5, "expected at least five behavioral cases")
+    require(data["schema_version"] == 2, "unexpected eval schema")
+    require(len(data["cases"]) >= 8, "expected at least eight behavioral cases")
     ids = [case["id"] for case in data["cases"]]
     require(len(ids) == len(set(ids)), "eval case IDs must be unique")
     for case in data["cases"]:
         require(case["prompt"].strip(), f"{case['id']} needs a prompt")
         require(len(case["expected"]) >= 2, f"{case['id']} needs multiple expectations")
+
+
+def test_no_legacy_product_references() -> None:
+    forbidden = {
+        r"yuexiongHNU/grill-me(?!-plus)": "legacy repository URL",
+        r"\$grill-me(?!-plus)": "legacy skill invocation",
+        r"skills/grill-me(?!-plus)": "legacy skill path",
+    }
+    for path in text_files():
+        if path == Path(__file__):
+            continue
+        text = read_utf8(path)
+        for pattern, label in forbidden.items():
+            require(
+                re.search(pattern, text) is None,
+                f"{label} found in {path.relative_to(ROOT)}",
+            )
 
 
 def test_no_placeholders() -> None:
@@ -102,6 +133,7 @@ def main() -> int:
         test_behavioral_contract_is_explicit,
         test_agent_metadata,
         test_eval_cases,
+        test_no_legacy_product_references,
         test_no_placeholders,
     ]
     for test in tests:
