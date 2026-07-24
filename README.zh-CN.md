@@ -13,7 +13,7 @@
 [日本語](README.ja.md) · [Français](README.fr.md)
 
 [技能本体](skills/grill-me-plus/SKILL.md) · [设计说明](docs/design.md) ·
-[行为用例](evals/cases.json)
+[兼容性](docs/compatibility.md) · [行为用例](evals/cases.json)
 
 > **更适合的场景：** 较大或持续演化的方案，由用户与 Agent 进行多轮协作式评审。
 > 稳定的问题地图能让双方持续保留范围、已确认决策和遗留风险。对于简单的一次性问题，
@@ -123,6 +123,21 @@ $grill-me-plus 请全面拷问这个方案。每个分支最多追问 3 次，�
 
 用户未指定时，模型根据方案复杂度和风险从 `1-5` 中选择并公布初始上限；普通
 会话推荐 3。用户随时可以修改。
+
+## 跨 Agent 兼容性
+
+| 宿主 | 显式调用 | 当前状态 |
+|---|---|---|
+| Codex | `$grill-me-plus` | 契约测试通过；实际行为仍取决于模型 |
+| Claude Code | `/grill-me-plus` | 格式兼容；宿主运行验证待完成 |
+| Cursor | `/grill-me-plus` | 格式兼容；宿主运行验证待完成 |
+| WorkBuddy | `@skill:grill-me-plus` | 本地包格式兼容；导入和运行验证待完成 |
+| Hermes Agent | `/grill-me-plus` | 格式兼容；宿主运行验证待完成 |
+
+可移植的行为契约位于 `SKILL.md`；`agents/openai.yaml` 只是可选的 Codex UI
+扩展。各平台安装命令、状态定义和验证清单见
+[跨 Agent 兼容说明](docs/compatibility.md)。这里的 Claude 指 Claude Code，
+不代表 Claude 网页版或桌面版会自动发现本地 Skill。
 
 ## 独立衍生项目
 

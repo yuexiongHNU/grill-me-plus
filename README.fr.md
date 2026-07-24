@@ -14,7 +14,7 @@ principales, identifie la source de chaque relance et utilise un seuil de clart�
 [日本語](README.ja.md) · [Français](README.fr.md)
 
 [Skill](skills/grill-me-plus/SKILL.md) · [Conception](docs/design.md) ·
-[Cas comportementaux](evals/cases.json)
+[Compatibilité](docs/compatibility.md) · [Cas comportementaux](evals/cases.json)
 
 > **Cas d'usage privilégié :** les propositions vastes ou évolutives qu'un
 > utilisateur examine avec un Agent au fil de plusieurs échanges. La carte
@@ -134,12 +134,29 @@ Sans réglage utilisateur, le modèle choisit et annonce un plafond initial entr
 `1-5` selon la complexité et le risque ; `3` est recommandé pour un entretien
 ordinaire. L'utilisateur peut le modifier à tout moment.
 
+## Compatibilité entre agents
+
+| Hôte | Invocation explicite | État actuel |
+|---|---|---|
+| Codex | `$grill-me-plus` | Contrat testé ; le comportement dépend encore du modèle |
+| Claude Code | `/grill-me-plus` | Format compatible ; validation d'exécution en attente |
+| Cursor | `/grill-me-plus` | Format compatible ; validation d'exécution en attente |
+| WorkBuddy | `@skill:grill-me-plus` | Format du paquet compatible ; import et exécution à valider |
+| Hermes Agent | `/grill-me-plus` | Format compatible ; validation d'exécution en attente |
+
+Le contrat portable se trouve dans `SKILL.md` ; `agents/openai.yaml` est une
+extension facultative pour l'interface Codex. Consultez la
+[compatibilité entre agents](docs/compatibility.md) pour les commandes
+d'installation, les définitions d'état et la liste de validation. Ici, Claude
+signifie Claude Code, et non les applications Claude web ou desktop.
+
 ## Statut et compatibilité
 
 Grill Me Plus est expérimental (`0.x`). Ses instructions Markdown suivent la
-convention courante des dossiers Agent Skills et incluent les métadonnées de
-l'interface Codex. Le comportement dépend toujours du respect des instructions
-par l'agent hôte.
+convention courante des dossiers Agent Skills. Les déclarations de compatibilité
+distinguent le format portable des tests d'exécution propres à chaque hôte. Le
+comportement dépend toujours du respect des instructions par l'agent et le
+modèle hôtes.
 
 Ce dépôt ne contient ni télémétrie, ni service réseau, ni dépendance d'exécution,
 ni paquet publié.
