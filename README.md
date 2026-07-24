@@ -17,6 +17,11 @@ follow-up is actually useful.
 [Skill](skills/grill-me-plus/SKILL.md) · [Design](docs/design.md) ·
 [Behavioral cases](evals/cases.json)
 
+> **Best fit:** Large or evolving proposals that a user and an Agent
+> review together over multiple turns. The stable question map helps that
+> collaboration preserve scope, decisions, and unresolved risks. For a small
+> one-off question, a direct critique is usually faster.
+
 ## The core innovation
 
 **One map, two queues, one clarity gate.**

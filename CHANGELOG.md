@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Clarify that Grill Me Plus is best suited to sustained user-Agent
+  collaboration on large or evolving proposals.
 - Add complete Japanese and French README translations.
 - Add consistent English, Simplified Chinese, Japanese, and French navigation.
 - Validate that every localized README retains the workflow diagram, installation

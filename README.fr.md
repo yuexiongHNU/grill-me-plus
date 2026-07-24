@@ -16,6 +16,12 @@ principales, identifie la source de chaque relance et utilise un seuil de clart�
 [Skill](skills/grill-me-plus/SKILL.md) · [Conception](docs/design.md) ·
 [Cas comportementaux](evals/cases.json)
 
+> **Cas d'usage privilégié :** les propositions vastes ou évolutives qu'un
+> utilisateur examine avec un Agent au fil de plusieurs échanges. La carte
+> stable permet de conserver le périmètre, les décisions et les risques non
+> résolus. Pour une petite question ponctuelle, une critique directe est
+> généralement plus rapide.
+
 ## L'innovation principale
 
 **Une carte, deux files, un seuil de clarté.**
