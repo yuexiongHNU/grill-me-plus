@@ -9,8 +9,11 @@
 它维护可见的主问题地图，标明每个追问来自哪道主问题，并让 LLM 在每次回答后
 判断是否真的还需要继续追问。
 
-[English](README.md) · [技能本体](skills/grill-me-plus/SKILL.md) ·
-[设计说明](docs/design.md) · [行为用例](evals/cases.json)
+[English](README.md) · [简体中文](README.zh-CN.md) ·
+[日本語](README.ja.md) · [Français](README.fr.md)
+
+[技能本体](skills/grill-me-plus/SKILL.md) · [设计说明](docs/design.md) ·
+[行为用例](evals/cases.json)
 
 ## 核心创新
 

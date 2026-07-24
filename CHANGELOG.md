@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Add complete Japanese and French README translations.
+- Add consistent English, Simplified Chinese, Japanese, and French navigation.
+- Validate that every localized README retains the workflow diagram, installation
+  command, invocation example, and attribution links.
+
 ## 0.2.0 - 2026-07-24
 
 - Rename the project and skill to Grill Me Plus.
