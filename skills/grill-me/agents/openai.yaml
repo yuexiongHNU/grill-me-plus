@@ -1,0 +1,7 @@
+interface:
+  display_name: "Grill Me"
+  short_description: "Balanced breadth and depth for rigorous idea reviews"
+  default_prompt: "Use $grill-me to pressure-test my plan across its full decision map without getting trapped in one branch."
+
+policy:
+  allow_implicit_invocation: true

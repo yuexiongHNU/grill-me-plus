@@ -1,0 +1,27 @@
+name: Feature request
+description: Propose an improvement to the grilling protocol
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Failure mode
+      description: What interview behavior is currently ineffective?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed protocol change
+      description: Explain how the change preserves both breadth and depth.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Forward-test scenario
+      description: Provide a sanitized scenario that could distinguish old and new behavior.
+    validations:
+      required: true

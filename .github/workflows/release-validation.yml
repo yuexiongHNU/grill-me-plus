@@ -1,0 +1,24 @@
+name: Release validation
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Validate contract
+        run: python3 tests/test_skill_contract.py
+      - name: Build and inspect release archive
+        run: |
+          python3 scripts/build_release.py --output dist
+          python3 tests/test_release_archive.py

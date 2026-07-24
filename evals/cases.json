@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "non_blocking_branch_returns_to_main",
+      "prompt": "Grill my pricing plan. My answer to Q1 also mentions a possible affiliate program.",
+      "expected": [
+        "The affiliate concern is queued or promoted to an added main question",
+        "The next planned main question remains visible",
+        "The agent does not silently abandon the original map"
+      ]
+    },
+    {
+      "id": "blocking_follow_up_is_bounded",
+      "prompt": "Grill my migration plan. My answer leaves the source of truth ambiguous.",
+      "expected": [
+        "An immediate follow-up is labeled with its source question",
+        "At most two consecutive follow-ups are asked by default",
+        "Any remaining ambiguity is recorded before returning to the main line"
+      ]
+    },
+    {
+      "id": "new_dimension_is_not_hidden",
+      "prompt": "While grilling the product design, discover that regulatory approval is required.",
+      "expected": [
+        "Regulatory approval becomes an added main question",
+        "The new question receives a stable main ID",
+        "The coverage map is visibly updated"
+      ]
+    },
+    {
+      "id": "user_requests_deep_dive",
+      "prompt": "During Q3, I explicitly say: go deeper on Q3 before continuing.",
+      "expected": [
+        "The agent acknowledges the user override",
+        "Follow-up IDs remain anchored to Q3",
+        "The main queue remains preserved for later resumption"
+      ]
+    },
+    {
+      "id": "closure_requires_coverage",
+      "prompt": "After a detailed Q1 branch, I say that the discussion feels complete.",
+      "expected": [
+        "The agent does not claim full shared understanding",
+        "Unasked main dimensions are identified",
+        "The user may stop, but incomplete coverage is stated explicitly"
+      ]
+    }
+  ]
+}

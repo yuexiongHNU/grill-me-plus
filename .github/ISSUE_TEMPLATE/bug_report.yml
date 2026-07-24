@@ -1,0 +1,41 @@
+name: Bug report
+description: Report incorrect interview scheduling or packaging behavior
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: Remove private plans, credentials, and personal data from transcripts.
+  - type: input
+    id: host
+    attributes:
+      label: Agent host and version
+    validations:
+      required: true
+  - type: textarea
+    id: invocation
+    attributes:
+      label: Sanitized invocation and transcript
+      description: Include question IDs and enough context to reproduce the scheduling issue.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed secrets, personal data, and confidential plan details.
+          required: true
