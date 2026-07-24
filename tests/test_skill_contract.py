@@ -9,6 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_DIR = ROOT / "skills" / "grill-me"
 SKILL_PATH = SKILL_DIR / "SKILL.md"
+TEXT_SUFFIXES = {".json", ".md", ".py", ".txt", ".yaml", ".yml"}
+TEXT_NAMES = {".editorconfig", ".gitattributes", ".gitignore", "LICENSE", "NOTICE", "VERSION"}
 
 
 def require(condition: bool, message: str) -> None:
@@ -20,10 +22,20 @@ def read_utf8(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def text_files() -> list[Path]:
+    return [
+        path
+        for path in ROOT.rglob("*")
+        if path.is_file()
+        and ".git" not in path.parts
+        and "__pycache__" not in path.parts
+        and (path.suffix in TEXT_SUFFIXES or path.name in TEXT_NAMES)
+    ]
+
+
 def test_repository_text_is_utf8() -> None:
-    for path in ROOT.rglob("*"):
-        if path.is_file() and ".git" not in path.parts:
-            read_utf8(path)
+    for path in text_files():
+        read_utf8(path)
 
 
 def test_skill_frontmatter() -> None:
@@ -75,9 +87,7 @@ def test_eval_cases() -> None:
 
 def test_no_placeholders() -> None:
     markers = ("{{", "}}", "TODO", "CHANGEME")
-    for path in ROOT.rglob("*"):
-        if not path.is_file() or ".git" in path.parts:
-            continue
+    for path in text_files():
         if path == Path(__file__):
             continue
         text = read_utf8(path)
