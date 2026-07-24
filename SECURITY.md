@@ -9,7 +9,7 @@ project remains in experimental `0.x` status.
 
 Use GitHub private vulnerability reporting:
 
-https://github.com/yuexiongHNU/grill-me/security/advisories/new
+https://github.com/yuexiongHNU/grill-me-plus/security/advisories/new
 
 Do not disclose security-sensitive details in a public issue. Include the
 affected file or behavior, reproduction steps, impact, and any suggested

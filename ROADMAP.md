@@ -6,7 +6,9 @@
   decision scenarios.
 - Add a small cross-harness evaluation runner when agent-skill runners converge
   on a stable interface.
-- Refine heuristics for classifying blocking versus merely interesting branches.
+- Refine the clarity gate for classifying material versus merely interesting
+  ambiguity.
+- Collect evidence on model-selected initial caps across different problem types.
 
 ## Non-goals
 

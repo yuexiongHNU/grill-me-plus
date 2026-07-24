@@ -1,0 +1,7 @@
+interface:
+  display_name: "Grill Me Plus"
+  short_description: "Branch-aware grilling with adaptive follow-ups"
+  default_prompt: "Use $grill-me-plus to pressure-test my plan with a visible question map and a maximum of 3 adaptive follow-ups per branch."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,8 +1,11 @@
-Grill Me
+Grill Me Plus
 
-This project is inspired by and rewrites the grill-me / grilling skills from:
+Grill Me Plus is an independent derivative of the grill-me / grilling skills
+from:
 https://github.com/mattpocock/skills
 
+It is not affiliated with or endorsed by the original project.
+
 The original project is Copyright (c) 2026 Matt Pocock and is licensed under
-the MIT License. Its copyright notice is preserved in this repository's
-LICENSE file.
+the MIT License. Its copyright notice and permission notice are preserved in
+this repository's LICENSE file.
