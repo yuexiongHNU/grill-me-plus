@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Document Codex, Claude Code, Cursor, WorkBuddy, and Hermes Agent compatibility,
+  including host-specific installation and invocation syntax.
+- Distinguish contract-tested behavior, format compatibility, and pending
+  host-level runtime validation.
 - Clarify that Grill Me Plus is best suited to sustained user-Agent
   collaboration on large or evolving proposals.
 - Add complete Japanese and French README translations.

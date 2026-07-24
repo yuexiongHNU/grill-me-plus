@@ -15,7 +15,7 @@ follow-up is actually useful.
 [日本語](README.ja.md) · [Français](README.fr.md)
 
 [Skill](skills/grill-me-plus/SKILL.md) · [Design](docs/design.md) ·
-[Behavioral cases](evals/cases.json)
+[Compatibility](docs/compatibility.md) · [Behavioral cases](evals/cases.json)
 
 > **Best fit:** Large or evolving proposals that a user and an Agent
 > review together over multiple turns. The stable question map helps that
@@ -145,6 +145,21 @@ Without a user setting, the model selects and announces an initial cap from
 `1-5`, recommending `3` for an ordinary session. The user can change it at any
 time.
 
+## Cross-agent compatibility
+
+| Host | Explicit invocation | Status |
+|---|---|---|
+| Codex | `$grill-me-plus` | Contract-tested; behavior remains model-dependent |
+| Claude Code | `/grill-me-plus` | Format-compatible; runtime validation pending |
+| Cursor | `/grill-me-plus` | Format-compatible; runtime validation pending |
+| WorkBuddy | `@skill:grill-me-plus` | Package-format compatible; import and runtime validation pending |
+| Hermes Agent | `/grill-me-plus` | Format-compatible; runtime validation pending |
+
+The portable contract lives in `SKILL.md`; `agents/openai.yaml` is an optional
+Codex UI extension. See [cross-agent compatibility](docs/compatibility.md) for
+targeted installation commands, status definitions, and the host-validation
+checklist. Here, Claude means Claude Code, not the Claude web or desktop app.
+
 ## Validate
 
 ```sh
@@ -160,8 +175,9 @@ The repository also includes model-agnostic cases in
 ## Status and compatibility
 
 Grill Me Plus is experimental (`0.x`). Its Markdown instructions follow the
-common Agent Skills folder convention and include Codex UI metadata. Behavior
-still depends on the host agent honoring skill instructions.
+common Agent Skills folder convention. Compatibility claims distinguish
+portable format support from host-level runtime testing. Behavior still depends
+on the host agent and model honoring skill instructions.
 
 There is no package publication, telemetry, network service, or runtime
 dependency in this repository.

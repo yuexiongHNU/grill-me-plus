@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_DIR = ROOT / "skills" / "grill-me-plus"
 SKILL_PATH = SKILL_DIR / "SKILL.md"
+COMPATIBILITY_PATH = ROOT / "docs" / "compatibility.md"
 TEXT_SUFFIXES = {".json", ".md", ".py", ".txt", ".yaml", ".yml"}
 TEXT_NAMES = {".editorconfig", ".gitattributes", ".gitignore", "LICENSE", "NOTICE", "VERSION"}
 
@@ -71,6 +72,8 @@ def test_behavioral_contract_is_explicit() -> None:
         "Every non-superseded main question has been asked",
         "Do not implement",
         "sustained collaboration between a user and an Agent on large or evolving proposals",
+        "/grill-me-plus in slash-command hosts",
+        "@skill:grill-me-plus in WorkBuddy",
     ]
     for fragment in required_fragments:
         require(fragment in normalized, f"missing behavioral contract: {fragment}")
@@ -126,12 +129,39 @@ def test_localized_readmes() -> None:
         require("```mermaid" in text, f"{name} must include the workflow diagram")
         require(install_command in text, f"{name} must include the install command")
         require("$grill-me-plus" in text, f"{name} must include an invocation example")
+        require(
+            "docs/compatibility.md" in text,
+            f"{name} must link to the compatibility guide",
+        )
+        for host in ("Claude Code", "Cursor", "WorkBuddy", "Hermes Agent"):
+            require(host in text, f"{name} must list compatibility for {host}")
         require("LICENSE](LICENSE)" in text, f"{name} must link to the license")
         require("NOTICE](NOTICE)" in text, f"{name} must link to the notice")
         require(
             best_fit_markers[name] in text,
             f"{name} must explain the best-fit collaboration scenario",
         )
+
+
+def test_cross_agent_compatibility_contract() -> None:
+    text = read_utf8(COMPATIBILITY_PATH)
+    required_fragments = [
+        "Contract-tested",
+        "Format-compatible",
+        "Runtime validation pending",
+        "--agent codex",
+        "--agent claude-code",
+        "--agent cursor",
+        "--agent hermes-agent",
+        "$grill-me-plus",
+        "/grill-me-plus",
+        "@skill:grill-me-plus",
+        "~/.workbuddy/skills/grill-me-plus/",
+        "Claude** means Claude Code",
+        "agents/openai.yaml",
+    ]
+    for fragment in required_fragments:
+        require(fragment in text, f"compatibility guide is missing: {fragment}")
 
 
 def test_no_legacy_product_references() -> None:
@@ -169,6 +199,7 @@ def main() -> int:
         test_agent_metadata,
         test_eval_cases,
         test_localized_readmes,
+        test_cross_agent_compatibility_contract,
         test_no_legacy_product_references,
         test_no_placeholders,
     ]

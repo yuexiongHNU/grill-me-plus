@@ -1,6 +1,6 @@
 ---
 name: grill-me-plus
-description: Pressure-test a plan, design, decision, or idea with a branch-aware interview that balances full-map coverage and adaptive follow-ups. Best suited to sustained collaboration between a user and an Agent on large or evolving proposals, where scope, decisions, and unresolved risks must remain coherent across many turns. Use when the user invokes $grill-me-plus, asks to be grilled or rigorously questioned, wants a proposal stress-tested, needs configurable follow-up limits, or wants both breadth and depth without getting trapped in one conversational branch.
+description: Pressure-test a plan, design, decision, or idea with a branch-aware interview that balances full-map coverage and adaptive follow-ups. Best suited to sustained collaboration between a user and an Agent on large or evolving proposals, where scope, decisions, and unresolved risks must remain coherent across many turns. Use when the user invokes the host-specific command for grill-me-plus, such as $grill-me-plus in Codex, /grill-me-plus in slash-command hosts, or @skill:grill-me-plus in WorkBuddy; asks to be grilled or rigorously questioned; wants a proposal stress-tested; needs configurable follow-up limits; or wants both breadth and depth without getting trapped in one conversational branch.
 ---
 
 # Grill Me Plus

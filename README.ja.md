@@ -14,7 +14,7 @@
 [日本語](README.ja.md) · [Français](README.fr.md)
 
 [Skill](skills/grill-me-plus/SKILL.md) · [設計](docs/design.md) ·
-[振る舞いテスト](evals/cases.json)
+[互換性](docs/compatibility.md) · [振る舞いテスト](evals/cases.json)
 
 > **最適な利用場面：** 大規模または継続的に変化する案を、ユーザーと Agent が
 > 複数ターンにわたって共同レビューする場面です。安定した質問マップにより、範囲、
@@ -130,11 +130,27 @@ $grill-me-plus このアーキテクチャを検証してください。
 選び、明示します。通常のセッションでは `3` を推奨します。上限はいつでも変更
 できます。
 
+## Agent 間の互換性
+
+| ホスト | 明示的な呼び出し | 現在の状態 |
+|---|---|---|
+| Codex | `$grill-me-plus` | コントラクトテスト済み。実際の動作はモデルに依存 |
+| Claude Code | `/grill-me-plus` | 形式互換。ホスト実行検証は未完了 |
+| Cursor | `/grill-me-plus` | 形式互換。ホスト実行検証は未完了 |
+| WorkBuddy | `@skill:grill-me-plus` | パッケージ形式互換。インポートと実行検証は未完了 |
+| Hermes Agent | `/grill-me-plus` | 形式互換。ホスト実行検証は未完了 |
+
+移植可能な動作契約は `SKILL.md` にあり、`agents/openai.yaml` は Codex UI
+向けの任意拡張です。ホスト別のインストール方法、状態の定義、検証チェックリストは
+[Agent 間の互換性](docs/compatibility.md)を参照してください。ここでいう
+Claude は Claude Code を指し、Claude の Web／デスクトップ版は含みません。
+
 ## ステータスと互換性
 
 Grill Me Plus は実験的な `0.x` バージョンです。Markdown の指示は一般的な
-Agent Skills のフォルダー規約に従い、Codex UI メタデータを含みます。実際の
-動作は、利用するエージェントが Skill の指示を守るかどうかに依存します。
+Agent Skills のフォルダー規約に従います。互換性の表記では、移植可能な形式への
+対応とホスト上での実行テストを区別します。実際の動作は、利用するエージェントと
+モデルが Skill の指示を守るかどうかに依存します。
 
 このリポジトリには、テレメトリ、ネットワークサービス、実行時依存関係、
 公開済みパッケージはありません。
