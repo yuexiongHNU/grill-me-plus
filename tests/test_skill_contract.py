@@ -70,6 +70,7 @@ def test_behavioral_contract_is_explicit() -> None:
         "1/4",
         "Every non-superseded main question has been asked",
         "Do not implement",
+        "sustained collaboration between a user and an Agent on large or evolving proposals",
     ]
     for fragment in required_fragments:
         require(fragment in normalized, f"missing behavioral contract: {fragment}")
@@ -109,6 +110,12 @@ def test_localized_readmes() -> None:
     install_command = (
         "npx skills add yuexiongHNU/grill-me-plus --skill grill-me-plus -g"
     )
+    best_fit_markers = {
+        "README.md": "**Best fit:**",
+        "README.zh-CN.md": "**更适合的场景：**",
+        "README.ja.md": "**最適な利用場面：**",
+        "README.fr.md": "**Cas d'usage privilégié :**",
+    }
     for name in readmes:
         text = read_utf8(ROOT / name)
         for target in readmes:
@@ -121,6 +128,10 @@ def test_localized_readmes() -> None:
         require("$grill-me-plus" in text, f"{name} must include an invocation example")
         require("LICENSE](LICENSE)" in text, f"{name} must link to the license")
         require("NOTICE](NOTICE)" in text, f"{name} must link to the notice")
+        require(
+            best_fit_markers[name] in text,
+            f"{name} must explain the best-fit collaboration scenario",
+        )
 
 
 def test_no_legacy_product_references() -> None:
