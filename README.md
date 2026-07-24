@@ -11,8 +11,11 @@ consume the whole interview.** It keeps a visible main-question map, labels ever
 answer-driven branch, and uses an LLM clarity gate to decide whether another
 follow-up is actually useful.
 
-[中文说明](README.zh-CN.md) · [Skill](skills/grill-me-plus/SKILL.md) ·
-[Design](docs/design.md) · [Behavioral cases](evals/cases.json)
+[English](README.md) · [简体中文](README.zh-CN.md) ·
+[日本語](README.ja.md) · [Français](README.fr.md)
+
+[Skill](skills/grill-me-plus/SKILL.md) · [Design](docs/design.md) ·
+[Behavioral cases](evals/cases.json)
 
 ## The core innovation
 

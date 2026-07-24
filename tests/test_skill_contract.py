@@ -99,6 +99,30 @@ def test_eval_cases() -> None:
         require(len(case["expected"]) >= 2, f"{case['id']} needs multiple expectations")
 
 
+def test_localized_readmes() -> None:
+    readmes = [
+        "README.md",
+        "README.zh-CN.md",
+        "README.ja.md",
+        "README.fr.md",
+    ]
+    install_command = (
+        "npx skills add yuexiongHNU/grill-me-plus --skill grill-me-plus -g"
+    )
+    for name in readmes:
+        text = read_utf8(ROOT / name)
+        for target in readmes:
+            require(
+                f"]({target})" in text,
+                f"{name} must link to {target}",
+            )
+        require("```mermaid" in text, f"{name} must include the workflow diagram")
+        require(install_command in text, f"{name} must include the install command")
+        require("$grill-me-plus" in text, f"{name} must include an invocation example")
+        require("LICENSE](LICENSE)" in text, f"{name} must link to the license")
+        require("NOTICE](NOTICE)" in text, f"{name} must link to the notice")
+
+
 def test_no_legacy_product_references() -> None:
     forbidden = {
         r"yuexiongHNU/grill-me(?!-plus)": "legacy repository URL",
@@ -133,6 +157,7 @@ def main() -> int:
         test_behavioral_contract_is_explicit,
         test_agent_metadata,
         test_eval_cases,
+        test_localized_readmes,
         test_no_legacy_product_references,
         test_no_placeholders,
     ]
